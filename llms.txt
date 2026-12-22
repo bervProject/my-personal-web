@@ -1,0 +1,22 @@
+﻿# Bervianto Leo Pratama
+
+> Software Engineer specializing in seamless system migration, modernisation and building resilient cloud architectures. Based in Indonesia. Community Builder / Ambassador / Champion in AWS, HashiCorp, CDF and IBM programs.
+
+## Focus
+- Backend development, microservices, software and cloud architecture
+- DevOps, DevSecOps, cyber security, cloud migration
+- Stack: .NET, SQL Server, PostgreSQL, Node.js
+
+## Pages
+- [Home](https://berviantoleo.my.id/): profile, featured projects, latest blog posts, community honours
+- [Certifications](https://berviantoleo.my.id/certification): certifications and badges
+- [Songs](https://berviantoleo.my.id/songs): song recommendations
+
+## Elsewhere
+- [Blog (dev.to)](https://dev.to/berviantoleo)
+- [GitHub](https://github.com/berviantoleo)
+- [Project organisation (GitHub)](https://github.com/bervProject)
+- [Source of this site](https://github.com/bervProject/my-personal-web)
+
+## Contact
+bervianto.leo@gmail.com
