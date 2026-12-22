@@ -1,4 +1,5 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
+﻿import { createRouter, createWebHistory } from 'vue-router';
+import { applySeo } from './utils/seo';
 
 // const anotherRoutes: RouteRecordRaw[] = [
 //   {
@@ -63,18 +64,21 @@ const homeRoute = [
   {
     path: '/',
     name: 'home',
+    meta: { title: 'Home', description: 'Bervianto Leo Pratama is a Software Engineer specializing in backend development, cloud architecture, DevSecOps, system migration and modernisation. AWS Community Builder, HashiCorp Ambassador and IBM Champion.' },
     component: () =>
       import(/* webpackChunkName: "home" */ './views/HomePage.vue'),
   },
   {
     path: '/certification',
     name: 'certification',
+    meta: { title: 'Certifications', description: 'Professional certifications and badges earned by Bervianto Leo Pratama in cloud, DevOps and software engineering.' },
     component: () =>
       import(/* webpackChunkName: "certification" */ './views/CertificationPage.vue'),
   },
   {
     path: '/songs',
     name: 'songs',
+    meta: { title: 'Songs Recommendation', description: 'Song recommendations on Spotify and YouTube curated by Bervianto Leo Pratama.' },
     component: () =>
       import(/* webpackChunkName: "songs" */ './views/SongsPage.vue'),
   },
@@ -82,7 +86,22 @@ const homeRoute = [
 
 const allRoute = homeRoute;
 
-export default createRouter({
-  history: createWebHashHistory(),
+const router = createRouter({
+  history: createWebHistory(),
   routes: allRoute,
 });
+// Keep old hash-style links (e.g. /#/certification) working.
+router.beforeEach((to) => {
+  if (to.path === '/' && to.hash.startsWith('#/')) {
+    return to.hash.slice(1);
+  }
+});
+router.afterEach((to) => {
+  const meta = to.meta as { title?: string; description?: string };
+  if (meta.title && meta.description) {
+    applySeo(to.path, { title: meta.title, description: meta.description });
+  }
+});
+export default router;
+
+
